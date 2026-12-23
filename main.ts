@@ -80,12 +80,12 @@ await runBars({
     }
     if (orders.length) return orders;
 
-    // Buy picks up to 28% equity each, spending at most 90% of cash.
+    // Buy picks up to 24% equity each, spending at most 90% of cash.
     const budget = (state.cash * 90n) / 100n;
     let spent = 0n;
     for (const pick of picks) {
       const held = state.value(pick.symbol, state.positions.get(pick.symbol)?.qty ?? 0n);
-      const target = (state.equity * 28n) / 100n;
+      const target = (state.equity * 24n) / 100n;
       if (held >= target) continue;
       let amount = target - held;
       if (spent + amount > budget) amount = budget - spent;
