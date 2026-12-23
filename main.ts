@@ -1,5 +1,5 @@
 // Hourly Solana breadth-momentum bot for make.fun bars-replay/v1.
-// Strategy: score every symbol by blended 12/48/120-bar log momentum,
+// Strategy: score every symbol by blended 6/24/48-bar log momentum,
 // penalised by recent volatility. Hold the top 3 only while market breadth
 // (share of symbols above their 48-bar mean) is healthy; otherwise sit in
 // cash. Rebalance every 12 bars, trailing stop 7% from the peak close since
@@ -53,7 +53,7 @@ await runBars({
     let counted = 0;
     for (const symbol of SYMBOLS) {
       const h = history.get(symbol) ?? [];
-      if (h.length < 130) continue;
+      if (h.length < 55) continue;
       counted++;
       const last = h[h.length - 1];
       const ma48 = mean(h.slice(-48));
@@ -62,7 +62,7 @@ await runBars({
       const rets: number[] = [];
       for (let i = h.length - 48; i < h.length; i++) rets.push(Math.log(h[i] / h[i - 1]));
       const vol = stdev(rets) || 0.01;
-      const score = (0.5 * mom(12) + 0.3 * mom(48) + 0.2 * mom(120)) / (vol * 10);
+      const score = (0.5 * mom(6) + 0.3 * mom(24) + 0.2 * mom(48)) / (vol * 10);
       scored.push({ symbol, score });
     }
     if (!counted) return [];
