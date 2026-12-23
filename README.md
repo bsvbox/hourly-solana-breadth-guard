@@ -7,7 +7,7 @@
 Hourly Solana trading bot: blended 6/24/48-bar momentum scored against
 volatility, top 3 holdings at 28% equity each, market breadth gate (share of
 symbols above their 48-bar mean) that parks the bot in cash when breadth is
-weak, 12-bar rebalance, 7% trailing stop. Deterministic, offline, no secrets.
+weak, 6-bar rebalance, 7% trailing stop. Deterministic, offline, no secrets.
 
 ## Run it
 

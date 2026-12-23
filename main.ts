@@ -45,7 +45,7 @@ await runBars({
       }
     }
     if (orders.length) return orders;
-    if (barCount % 12 !== 0) return [];
+    if (barCount % 6 !== 0) return [];
 
     // Score symbols with enough history.
     const scored: { symbol: string; score: number }[] = [];
@@ -68,7 +68,7 @@ await runBars({
     if (!counted) return [];
     const breadth = above / counted;
     scored.sort((a, b) => b.score - a.score);
-    const picks = breadth >= 0.4 ? scored.filter((s) => s.score > 0.15).slice(0, 3) : [];
+    const picks = breadth >= 0.4 ? scored.filter((s) => s.score > 0.02).slice(0, 3) : [];
     const pickSet = new Set(picks.map((p) => p.symbol));
 
     // Sell holdings no longer picked.
