@@ -40,7 +40,7 @@ await runBars({
       const px = Number(state.close(symbol) ?? 0n);
       const pk = peak.get(symbol) ?? px;
       if (pk > 0 && px < pk * 0.93) {
-        orders.push({ side: 'sell', symbol, qty_base_units: pos.qty, max_slippage_bps: 300 });
+        orders.push({ side: 'sell', symbol, qty_base_units: pos.qty, max_slippage_bps: 1000 });
         peak.delete(symbol);
       }
     }
@@ -74,7 +74,7 @@ await runBars({
     // Sell holdings no longer picked.
     for (const [symbol, pos] of state.positions) {
       if (pos.qty > 0n && !pickSet.has(symbol)) {
-        orders.push({ side: 'sell', symbol, qty_base_units: pos.qty, max_slippage_bps: 300 });
+        orders.push({ side: 'sell', symbol, qty_base_units: pos.qty, max_slippage_bps: 1000 });
         peak.delete(symbol);
       }
     }
@@ -91,7 +91,7 @@ await runBars({
       if (spent + amount > budget) amount = budget - spent;
       if (amount <= 0n) break;
       spent += amount;
-      orders.push({ side: 'buy', symbol: pick.symbol, notional_quote_units: amount, max_slippage_bps: 200 });
+      orders.push({ side: 'buy', symbol: pick.symbol, notional_quote_units: amount, max_slippage_bps: 1000 });
     }
     return orders;
   },
