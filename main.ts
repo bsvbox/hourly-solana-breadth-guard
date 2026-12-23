@@ -1,6 +1,6 @@
 // Hourly Solana breadth-momentum bot for make.fun bars-replay/v1.
 // Strategy: score every symbol by blended 6/24/48-bar log momentum,
-// penalised by recent volatility. Hold the top 3 only while market breadth
+// penalised by recent volatility. Hold the top 2 only while market breadth
 // (share of symbols above their 48-bar mean) is healthy; otherwise sit in
 // cash. Rebalance every 12 bars, trailing stop 7% from the peak close since
 // entry. Deterministic: no clock, no randomness, no network.
@@ -68,7 +68,7 @@ await runBars({
     if (!counted) return [];
     const breadth = above / counted;
     scored.sort((a, b) => b.score - a.score);
-    const picks = breadth >= 0.4 ? scored.filter((s) => s.score > 0.02).slice(0, 3) : [];
+    const picks = breadth >= 0.4 ? scored.filter((s) => s.score > 0.02).slice(0, 2) : [];
     const pickSet = new Set(picks.map((p) => p.symbol));
 
     // Sell holdings no longer picked.
@@ -80,12 +80,12 @@ await runBars({
     }
     if (orders.length) return orders;
 
-    // Buy picks up to 24% equity each, spending at most 90% of cash.
+    // Buy picks up to 12% equity each, spending at most 90% of cash.
     const budget = (state.cash * 90n) / 100n;
     let spent = 0n;
     for (const pick of picks) {
       const held = state.value(pick.symbol, state.positions.get(pick.symbol)?.qty ?? 0n);
-      const target = (state.equity * 24n) / 100n;
+      const target = (state.equity * 12n) / 100n;
       if (held >= target) continue;
       let amount = target - held;
       if (spent + amount > budget) amount = budget - spent;
