@@ -68,7 +68,7 @@ await runBars({
     if (!counted) return [];
     const breadth = above / counted;
     scored.sort((a, b) => b.score - a.score);
-    const picks = breadth >= 0.4 ? scored.filter((s) => s.score > 0.02).slice(0, 2) : [];
+    const picks = breadth >= 0.57 ? scored.filter((s) => s.score > 0.05).slice(0, 2) : [];
     const pickSet = new Set(picks.map((p) => p.symbol));
 
     // Sell holdings no longer picked.
